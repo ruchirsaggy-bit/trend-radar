@@ -1,0 +1,17 @@
+# Ignore everything, then allow only the app's own files.
+*
+!.gitignore
+!.nojekyll
+!README.md
+!index.html
+!app.css
+!app.js
+!sw.js
+!manifest.webmanifest
+!data.json
+!icons/
+!icons/icon-192.png
+!icons/icon-512.png
+!icons/maskable-512.png
+!icons/apple-touch-icon.png
+!icons/favicon-32.png
