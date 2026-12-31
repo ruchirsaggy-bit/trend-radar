@@ -1,10 +1,10 @@
 "use strict";
 /* The app opens instantly from the phone. Numbers come from the network, or the last saved copy when offline. */
-const CACHE = "trend-radar-1";
+const CACHE = "trend-radar-2";
 const SHELL = ["./", "app.css", "app.js", "manifest.webmanifest", "icons/icon-192.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("trend-radar-") && k !== CACHE)
